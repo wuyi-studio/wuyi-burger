@@ -193,6 +193,17 @@
       padding: 5px 8px;
       margin-top: 5px;
     }
+    .bank-info {
+      font-size: 12px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .bank-name-tag {
+      font-size: 11.5px;
+      color: #7a6054;
+    }
     .copy-acct-btn {
       padding: 3px 9px;
       border: 1px solid var(--pink);
@@ -530,7 +541,7 @@
       border-color: var(--pink);
     }
 
-    /* 顧客款式複選清單（固定兩排/兩欄：左側 A~E，右側 F~J） */
+    /* 顧客款式複選清單（兩排/兩欄） */
     .customer-styles-two-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -541,15 +552,6 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-    }
-    .customer-styles-extra {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 5px;
-      margin-top: 2px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
     }
     .cake-item-box {
       display: flex;
@@ -709,7 +711,10 @@
       <li>⚠️ <strong>規則</strong>：詢問保留 15 分鐘，須由店家確認款式及收款後才算預留成功</li>
     </ul>
     <div class="bank-row">
-      <span>🏦 連線銀行 (824) 帳號：<strong id="bankAcct">111016905772</strong></span>
+      <div class="bank-info">
+        <span class="bank-name-tag">🏦 連線商業銀行（824）戶名：梧藝工作室</span>
+        <span>帳號：<strong id="bankAcct">312000009259</strong></span>
+      </div>
       <button type="button" class="copy-acct-btn" id="copyAcctBtn">複製帳號</button>
     </div>
   </section>
@@ -750,7 +755,7 @@
       <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="手機號碼" required>
     </div>
 
-    <!-- 第 3 排：加購項目（2人、5人、10人餐具組 + 保冷袋） -->
+    <!-- 第 4 排：加購項目（2人、5人、10人餐具組 + 保冷袋） -->
     <label class="field-label">加購項目（選填）</label>
     <div class="row-2" style="margin-bottom:6px;">
       <label class="addon-box">
@@ -773,7 +778,7 @@
       </label>
     </div>
 
-    <!-- 第 4 排：勾選已付款 + 填寫後五碼 -->
+    <!-- 第 5 排：勾選已付款 + 填寫後五碼 -->
     <label class="field-label">付款狀態（已匯款請打勾並填後五碼）</label>
     <div class="row-2">
       <label class="addon-box">
@@ -785,7 +790,7 @@
       </div>
     </div>
 
-    <!-- 第 5 排：備註 -->
+    <!-- 第 6 排：備註 -->
     <div style="margin-bottom:4px;">
       <input id="note" name="note" placeholder="訂購備註（選填，如有其他需求請填寫）">
     </div>
@@ -973,8 +978,8 @@ let burgerConfig = {
   validDate: ""
 };
 
-// 複製純銀行帳號
-const BANK_ACCOUNT = "111016905772";
+// 複製純銀行帳號（更新為梧藝工作室帳號 312000009259）
+const BANK_ACCOUNT = "312000009259";
 const copyAcctBtn = document.getElementById("copyAcctBtn");
 if (copyAcctBtn) {
   copyAcctBtn.addEventListener("click", async () => {
